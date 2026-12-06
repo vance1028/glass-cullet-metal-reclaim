@@ -1,0 +1,511 @@
+{
+  "ok": true,
+  "startedAt": "2026-12-06T22:09:40.451Z",
+  "node": "v22.14.0",
+  "batches": {},
+  "sync": {
+    "rounds": [
+      {
+        "peer": "http://127.0.0.1:42039",
+        "localAdded": 2
+      },
+      {
+        "peer": "http://127.0.0.1:42559",
+        "localAdded": 4
+      },
+      {
+        "peer": "http://127.0.0.1:42559",
+        "localAdded": 4
+      },
+      {
+        "peer": "http://127.0.0.1:42039",
+        "localAdded": 0
+      },
+      {
+        "peer": "http://127.0.0.1:42039",
+        "localAdded": 0
+      },
+      {
+        "peer": "http://127.0.0.1:42559",
+        "localAdded": 0
+      }
+    ],
+    "convergence": {
+      "converged": true,
+      "totalFacts": 63,
+      "perSite": [
+        {
+          "site": "field",
+          "facts": 63
+        },
+        {
+          "site": "alloy",
+          "facts": 63
+        },
+        {
+          "site": "glass",
+          "facts": 63
+        }
+      ],
+      "missing": [
+        {
+          "site": "field",
+          "missing": 0,
+          "ids": []
+        },
+        {
+          "site": "alloy",
+          "missing": 0,
+          "ids": []
+        },
+        {
+          "site": "glass",
+          "missing": 0,
+          "ids": []
+        }
+      ]
+    }
+  },
+  "audits": {
+    "B1": {
+      "ok": true,
+      "violations": [],
+      "checks": [
+        {
+          "id": "no-attribution-overlap",
+          "ok": true,
+          "detail": "重叠 lot 0 个"
+        },
+        {
+          "id": "alloy-traceable",
+          "ok": true,
+          "detail": "合金交割均有滚筒净重/前次凭证且签收不超凭证"
+        },
+        {
+          "id": "glass-limit",
+          "ok": true,
+          "detail": "玻璃交付满足下一工位界限"
+        },
+        {
+          "id": "shipment-covered",
+          "ok": true,
+          "detail": "发货不超过签收且必有签收"
+        },
+        {
+          "id": "signoff-immutable",
+          "ok": true,
+          "detail": "签收凭证 3 份哈希一致"
+        },
+        {
+          "id": "region-capacity",
+          "ok": true,
+          "detail": "各 lot 签收量不超过区域保守容量"
+        }
+      ],
+      "overlaps": [],
+      "totals": {
+        "glass": 5,
+        "alloy": 8.2
+      },
+      "signoffCount": 3,
+      "lotAllocation": {
+        "LOT-M-B1-PRIOR": {
+          "glass": 0,
+          "alloy": 3
+        },
+        "LOT-G-B1-INDEP": {
+          "glass": 5,
+          "alloy": 0
+        },
+        "LOT-ALLOY-B1-DRUM": {
+          "glass": 0,
+          "alloy": 5.2
+        }
+      }
+    },
+    "B2": {
+      "ok": true,
+      "violations": [],
+      "checks": [
+        {
+          "id": "no-attribution-overlap",
+          "ok": true,
+          "detail": "重叠 lot 0 个"
+        },
+        {
+          "id": "alloy-traceable",
+          "ok": true,
+          "detail": "合金交割均有滚筒净重/前次凭证且签收不超凭证"
+        },
+        {
+          "id": "glass-limit",
+          "ok": true,
+          "detail": "玻璃交付满足下一工位界限"
+        },
+        {
+          "id": "shipment-covered",
+          "ok": true,
+          "detail": "发货不超过签收且必有签收"
+        },
+        {
+          "id": "signoff-immutable",
+          "ok": true,
+          "detail": "签收凭证 3 份哈希一致"
+        },
+        {
+          "id": "region-capacity",
+          "ok": true,
+          "detail": "各 lot 签收量不超过区域保守容量"
+        }
+      ],
+      "overlaps": [],
+      "totals": {
+        "glass": 11,
+        "alloy": 2
+      },
+      "signoffCount": 3,
+      "lotAllocation": {
+        "LOT-M-B2-PRIOR": {
+          "glass": 0,
+          "alloy": 2
+        },
+        "LOT-G-B2-INDEP": {
+          "glass": 4,
+          "alloy": 0
+        },
+        "LOT-G-B2-OUTLET": {
+          "glass": 7,
+          "alloy": 0
+        }
+      }
+    },
+    "ALL": {
+      "ok": true,
+      "violations": [],
+      "totals": {
+        "glass": 16,
+        "alloy": 10.2
+      },
+      "overlaps": []
+    }
+  },
+  "errors": [],
+  "b1": {
+    "signoffHashesBefore": {
+      "ALLOY-RCP-B1-PRIOR": "f7cb246629ed98e5",
+      "GLASS-RCP-B1-INDEP": "b1a0c944be832587"
+    },
+    "signoffHashesAfter": {
+      "ALLOY-RCP-B1-PRIOR": "f7cb246629ed98e5",
+      "GLASS-RCP-B1-INDEP": "b1a0c944be832587"
+    },
+    "signoffImmutable": true,
+    "claim": {
+      "type": "joint-claim",
+      "batchId": "B1",
+      "at": 39,
+      "coverSide": "drum",
+      "coverOne": 1,
+      "collectable": {
+        "glass": {
+          "unit": "kg",
+          "orderQuota": {
+            "full": 13,
+            "partial": 5
+          },
+          "conservativeMass": 5,
+          "fromIndependentStock": 5,
+          "fromOutletCleanGroup": 0,
+          "outletHeldCleanLowerBound": 2.8,
+          "worstMetalBound": 6.2,
+          "meetsNextStationLimit": false,
+          "orderStatus": {
+            "level": "partial",
+            "quota": 5
+          },
+          "basis": "仅独立已验玻璃可签收；出口实收组在欠证区，按最坏夹杂挂起"
+        },
+        "alloy": {
+          "unit": "kg",
+          "orderQuota": {
+            "full": 8,
+            "partial": 3
+          },
+          "conservativeMass": 8.2,
+          "fromPriorConfirmed": 3,
+          "fromCurrentDrumRemoval": 5.2,
+          "currentReceiptInterval": {
+            "lo": 5.2,
+            "hi": 5.6
+          },
+          "orderStatus": {
+            "level": "full",
+            "quota": 8
+          },
+          "traceableReceipt": true,
+          "basis": "前次已确认合金计订单进度 + 本次滚筒侧实际取下净重（侧盘称重，可追实收）"
+        }
+      },
+      "positions": [
+        {
+          "regionId": "R-IND-GLASS",
+          "material": "glass-verified",
+          "side": "glass",
+          "location": "glass-stock",
+          "state": "verified",
+          "mass": "[5, 5]",
+          "claimable": true
+        },
+        {
+          "regionId": "R-PRIOR-METAL",
+          "material": "metal-verified",
+          "side": "alloy",
+          "location": "alloy-destination",
+          "state": "held-confirmed",
+          "mass": "[3, 3]",
+          "claimable": true
+        },
+        {
+          "regionId": "R-HANG",
+          "material": "metal-weak-magnetic-hang",
+          "side": "alloy-pending",
+          "location": "magnetic-drum",
+          "state": "removed-to-drum-side-tray",
+          "mass": "[5.2, 5.6]",
+          "claimable": false
+        },
+        {
+          "regionId": "R-GLASS-OUT",
+          "material": "glass-outlet-receipt-with-inclusion",
+          "side": "glass",
+          "location": "outlet-glass-bin",
+          "state": null,
+          "mass": "[9, 9.2]",
+          "claimable": true
+        },
+        {
+          "regionId": "R-SLOT-LOWER",
+          "material": "slot-mouth-catch-box-early-staged",
+          "side": "mixed-pending-inspection",
+          "location": "staged-slot-box",
+          "state": null,
+          "mass": "gross [9, 13]",
+          "claimable": false
+        },
+        {
+          "regionId": "R-SIDE-tray-actuator-5-3",
+          "material": "drum-side-quantitative-removal",
+          "side": "alloy",
+          "location": "drum-side-tray",
+          "state": null,
+          "mass": "[5.2, 5.6]",
+          "claimable": true
+        }
+      ],
+      "unverifiedZones": [
+        {
+          "id": "U-OUTLET-CROSSTURN",
+          "kind": "same-rotation-unverified-position",
+          "reason": "正在释放的同一轮走了槽口弧外位置；旧头只有聚合边界、槽口盒已提前搬走，该段不能用滚筒合金净重抵扣出口玻璃夹杂",
+          "massRisk": "[2, 6.2]"
+        },
+        {
+          "id": "U-SLOT-EARLY-REMOVAL",
+          "kind": "early-removed-slot-box",
+          "reason": "槽被提前搬走，后来的旧观测可更正分拣说明，但盒内实物的领取签收以领取端事实为准",
+          "massRisk": null
+        }
+      ],
+      "rules": [
+        "同一物理片段不得同时记到玻璃与合金两边",
+        "未证位置的同轮释放不得用合金净重抵扣玻璃夹杂",
+        "合金按滚筒实际取下净重办理；玻璃按出口实收最坏夹杂办理",
+        "前次同规格合金不替代本次尚挂磁件的碎片",
+        "领取端真实签收事实不受后续分拣说明更正影响"
+      ],
+      "factId": "field-000025-3a9d0e9f"
+    }
+  },
+  "b2": {
+    "claim": {
+      "type": "joint-claim",
+      "batchId": "B2",
+      "at": 40,
+      "coverSide": "outlet",
+      "coverOne": 1,
+      "collectable": {
+        "glass": {
+          "unit": "kg",
+          "orderQuota": {
+            "full": 10,
+            "partial": 4
+          },
+          "conservativeMass": 11,
+          "fromIndependentStock": 4,
+          "fromOutletCleanGroup": 7,
+          "worstMetalBound": 0.5,
+          "meetsNextStationLimit": true,
+          "orderStatus": {
+            "level": "full",
+            "quota": 10
+          },
+          "basis": "独立已验玻璃 + 出口罩隔离后满足界限的净料组（出口实收减残余最坏夹杂）"
+        },
+        "alloy": {
+          "unit": "kg",
+          "orderQuota": {
+            "full": 6,
+            "partial": 2
+          },
+          "conservativeMass": 2,
+          "fromPriorConfirmed": 2,
+          "fromCurrentDrumRemoval": 0,
+          "currentFragment": "still-hung-await-retest",
+          "orderStatus": {
+            "level": "partial",
+            "quota": 2
+          },
+          "traceableReceipt": false,
+          "basis": "只有前次已确认合金可办理；本次挂片未取下，不得用旧同规格合金顶替"
+        }
+      },
+      "positions": [
+        {
+          "regionId": "R-IND-GLASS",
+          "material": "glass-verified",
+          "side": "glass",
+          "location": "glass-stock",
+          "state": "verified",
+          "mass": "[4, 4]",
+          "claimable": true
+        },
+        {
+          "regionId": "R-PRIOR-METAL",
+          "material": "metal-verified",
+          "side": "alloy",
+          "location": "alloy-destination",
+          "state": "held-confirmed",
+          "mass": "[2, 2]",
+          "claimable": true
+        },
+        {
+          "regionId": "R-HANG",
+          "material": "metal-weak-magnetic-hang",
+          "side": "alloy-pending",
+          "location": "magnetic-drum",
+          "state": "hung",
+          "mass": "[1.5, 3.5]",
+          "claimable": false
+        },
+        {
+          "regionId": "R-GLASS-OUT",
+          "material": "glass-outlet-receipt-with-inclusion",
+          "side": "glass",
+          "location": "outlet-glass-bin",
+          "state": null,
+          "mass": "[7.5, 7.7]",
+          "claimable": true
+        },
+        {
+          "regionId": "R-SLOT-LOWER",
+          "material": "slot-mouth-catch-box-early-staged",
+          "side": "mixed-pending-inspection",
+          "location": "staged-slot-box",
+          "state": null,
+          "mass": "gross [7, 10]",
+          "claimable": false
+        },
+        {
+          "regionId": "R-COVER-OUT-tray-actuator-14-3",
+          "material": "outlet-cover-isolated-release",
+          "side": "mixed-isolated",
+          "location": "outlet-cover",
+          "state": null,
+          "mass": "gross [3, 3.5]",
+          "claimable": false
+        }
+      ],
+      "unverifiedZones": [
+        {
+          "id": "U-OUTLET-CROSSTURN",
+          "kind": "same-rotation-unverified-position",
+          "reason": "正在释放的同一轮走了槽口弧外位置；旧头只有聚合边界、槽口盒已提前搬走，该段不能用滚筒合金净重抵扣出口玻璃夹杂",
+          "massRisk": "[1.5, 3.5]"
+        },
+        {
+          "id": "U-SLOT-EARLY-REMOVAL",
+          "kind": "early-removed-slot-box",
+          "reason": "槽被提前搬走，后来的旧观测可更正分拣说明，但盒内实物的领取签收以领取端事实为准",
+          "massRisk": null
+        },
+        {
+          "id": "U-HANG-CURRENT",
+          "kind": "current-fragment-still-on-magnet",
+          "reason": "本次弱磁片仍挂在磁件上；前次确认的同规格合金不能代替它",
+          "massRisk": "[1.5, 3.5]"
+        }
+      ],
+      "rules": [
+        "同一物理片段不得同时记到玻璃与合金两边",
+        "未证位置的同轮释放不得用合金净重抵扣玻璃夹杂",
+        "合金按滚筒实际取下净重办理；玻璃按出口实收最坏夹杂办理",
+        "前次同规格合金不替代本次尚挂磁件的碎片",
+        "领取端真实签收事实不受后续分拣说明更正影响"
+      ],
+      "factId": "field-000048-b744ffe8"
+    },
+    "linkDown": {
+      "code": "ECONNREFUSED",
+      "message": "fetch failed"
+    },
+    "ruleGuards": [
+      {
+        "case": "hang-without-drum-weight",
+        "status": 409,
+        "error": "RULE_VIOLATION: 合金签收必须有滚筒实际净重凭证或前次已确认凭证"
+      },
+      {
+        "case": "outlet-zone-as-alloy",
+        "status": 409,
+        "error": "RULE_VIOLATION: 出口未证区物料不能办理合金实收"
+      }
+    ]
+  },
+  "equipmentCommands": {
+    "B1": [
+      {
+        "device": "actuator",
+        "command": "inspect",
+        "at": 24
+      },
+      {
+        "device": "actuator",
+        "command": "place-cover",
+        "at": 24
+      },
+      {
+        "device": "actuator",
+        "command": "replace-magnet",
+        "at": 39
+      }
+    ],
+    "B2": [
+      {
+        "device": "actuator",
+        "command": "inspect",
+        "at": 24
+      },
+      {
+        "device": "actuator",
+        "command": "place-cover",
+        "at": 24
+      },
+      {
+        "device": "actuator",
+        "command": "replace-magnet",
+        "at": 29
+      }
+    ]
+  },
+  "finishedAt": "2026-12-06T22:09:41.420Z"
+}

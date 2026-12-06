@@ -1,12 +1,15 @@
 {
   "name": "glass-cullet-metal-reclaim",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "engines": {
     "node": "22.14.0"
   },
   "scripts": {
     "test": "node --test",
-    "fixture": "node tools/device.mjs"
+    "fixture": "node tools/device.mjs",
+    "demo": "node tools/demo.mjs",
+    "site": "node tools/site.mjs",
+    "start": "node tools/site.mjs --role field --fixture fixtures/scenario.json --port 8787"
   }
 }
