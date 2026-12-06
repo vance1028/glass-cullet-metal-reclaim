@@ -1,0 +1,212 @@
+{
+  "parameters": {
+    "slot": [
+      18,
+      43
+    ],
+    "cover": {
+      "one": 1,
+      "drumMins": 15,
+      "outletMins": 14
+    },
+    "claimAt": 39,
+    "stock": {
+      "independentGlass": 5,
+      "unknownHang": [
+        2,
+        6.2
+      ],
+      "oldMetalHeld": 3
+    },
+    "thresholds": {
+      "glassMetalMax": 1
+    },
+    "orders": {
+      "glass": {
+        "full": 13,
+        "partial": 5
+      },
+      "metal": {
+        "full": 8,
+        "partial": 3
+      }
+    },
+    "staged": {
+      "glassTrayTare": 2,
+      "glassGross": [
+        11,
+        11.2
+      ],
+      "sideTrayTare": 1,
+      "sideGross": [
+        6.2,
+        6.6
+      ]
+    },
+    "capability": {
+      "outletTrapsAtLeast": 5.5,
+      "grossRiskBeforeCapture": [
+        2,
+        6.2
+      ]
+    },
+    "prior": {
+      "material": "metal",
+      "mass": 3,
+      "countsTowardOrder": true
+    }
+  },
+  "devices": [
+    {
+      "id": "old",
+      "mode": "line",
+      "boot": 2,
+      "history": 6,
+      "receiptDepth": 1
+    },
+    {
+      "id": "new",
+      "mode": "binary",
+      "boot": 3,
+      "history": 7,
+      "receiptDepth": 2
+    },
+    {
+      "id": "sensor",
+      "mode": "udp",
+      "boot": 4,
+      "history": 8,
+      "receiptDepth": 3
+    },
+    {
+      "id": "actuator",
+      "mode": "line",
+      "boot": 5,
+      "history": 6,
+      "receiptDepth": 1
+    },
+    {
+      "id": "counter",
+      "mode": "binary",
+      "boot": 6,
+      "history": 7,
+      "receiptDepth": 2
+    }
+  ],
+  "events": [
+    [
+      5,
+      "old",
+      "pulse",
+      {
+        "sensor": "old",
+        "phase": 28,
+        "window": [
+          4,
+          5
+        ],
+        "strength": [
+          0.8,
+          1.5
+        ]
+      }
+    ],
+    [
+      8,
+      "sensor",
+      "drum",
+      {
+        "rotation": 0,
+        "actual": "grain",
+        "material": "unknown"
+      }
+    ],
+    [
+      12,
+      "new",
+      "pulse",
+      {
+        "sensor": "new",
+        "phase": 32,
+        "window": [
+          9,
+          12
+        ],
+        "strength": [
+          0.6,
+          1.1
+        ]
+      }
+    ],
+    [
+      16,
+      "actuator",
+      "bin",
+      {
+        "location": "lower",
+        "gross": [
+          9,
+          13
+        ],
+        "stage": "staged"
+      }
+    ],
+    [
+      17,
+      "sensor",
+      "drum",
+      {
+        "rotation": 1,
+        "actual": "retained",
+        "material": "metal",
+        "potential": [
+          2,
+          6.2
+        ]
+      }
+    ],
+    [
+      19,
+      "counter",
+      "receipt",
+      {
+        "receiver": "alloy",
+        "lot": "first",
+        "material": "metal",
+        "phase": "held"
+      }
+    ],
+    [
+      20,
+      "actuator",
+      "bin",
+      {
+        "location": "glass",
+        "gross": [
+          11,
+          11.2
+        ],
+        "tare": 2,
+        "stage": "staged"
+      }
+    ],
+    [
+      22,
+      "new",
+      "pulse",
+      {
+        "sensor": "new",
+        "phase": 2,
+        "window": [
+          20,
+          22
+        ],
+        "strength": [
+          0.7,
+          1.4
+        ],
+        "lane": "outlet"
+      }
+    ]
+  ]
+}

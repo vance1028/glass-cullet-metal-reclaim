@@ -1,0 +1,12 @@
+{
+  "name": "glass-cullet-metal-reclaim",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "22.14.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "fixture": "node tools/device.mjs"
+  }
+}
